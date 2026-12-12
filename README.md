@@ -14,7 +14,7 @@ Eesmärk: tehisaru-agendid võtavad väikeettevõtja ja tema töötajate õlult 
 
 ## For hackathon judges
 
-- **Built during the event:** all product code in this repository was written during the Meta Global AI Developer Hackathon (27 Oct – 4 Nov 2026; first commit 27 Oct). Third-party libraries and services are used through their public interfaces. The one service of the author's that existed before the event is the [Ärikratt MCP](https://arikratt.ee/mcp), a public Estonian company-data service used as an external dependency.
+- **Built during the event:** all product code in this repository was written during the Meta Global AI Developer Hackathon (27 Oct – 4 Nov 2026; first commit 27 Oct). Third-party libraries and services are used through their public interfaces. The one service of the author's that existed before the event is the [Ärikratt MCP](https://arikratt.ee/en/mcp), a public Estonian company-data service used as an external dependency.
 - **Meta's models:** Muse Spark Open (`meta-models/muse-spark-open-1026`) via Baseten; see [Where Meta's models fit](#where-metas-models-fit). No other AI model is called at runtime. Live calls run on the hosted pilot (`/health` shows `live_inference: enabled`).
 - **Try it without an account or keys:** https://huppelaud.arikratt.ee/naidis?lang=en (walkthrough) and https://huppelaud.arikratt.ee/proovi?lang=en (your own sample workspace, nothing really sent). Guide: [docs/demo/judge-guide.md](docs/demo/judge-guide.md).
 - **Run it locally** (Node 22.12+, macOS or Linux shell, synthetic data, no paid calls):
@@ -58,7 +58,7 @@ First persona: a one-person Estonian service OÜ, books in e-arveldaja or Merit.
 
 1. **Site:** one step that can't happen in chat — add the AI Launchpad connector to Claude or ChatGPT (URL + a three-step guide; later one tap via their connector directories). On a paid Claude plan the [AI Launchpad plugin](plugin/ai-launchpad/README.md) adds the connector plus skills that send "link my e-mail" or "my annual report" to Launchpad; on the free plan the connector's own `connect_my_services` tool does that job. Where subagents are supported, the plugin's `action-reviewer` checks each send, book posting and handover of payment or filing figures in a separate context before the assistant acts. It sees only the owner's request, exact action and book or customer facts. A concern uses the existing ask-first path.
 2. **In chat:** "help me run my company's admin" → the assistant calls `get_started` and asks only *which company?* (name or registry code).
-3. **AI Launchpad fills in the rest from public data** via the [Ärikratt MCP](https://arikratt.ee/mcp): VAT number and activities (Business Register), employee count, labour taxes and turnover (tax board quarterly data), licences, annual-report status, tax debt → **obligations calendar and the list of jobs the assistant can take over**.
+3. **AI Launchpad fills in the rest from public data** via the [Ärikratt MCP](https://arikratt.ee/en/mcp): VAT number and activities (Business Register), employee count, labour taxes and turnover (tax board quarterly data), licences, annual-report status, tax debt → **obligations calendar and the list of jobs the assistant can take over**.
 4. **Unknowns** (accounting software, bank): the assistant first checks its own connectors; it asks one question only if still unknown.
 
 ### Path B — the owner feels left behind
@@ -142,4 +142,6 @@ Test with 3–5 real owners of the first persona during the build week (with con
 
 ## Relationship to Ärikratt
 
-This is a separate project. When `ARIKRATT_API_KEY` is set, `src/arikratt.ts` calls the public [Ärikratt MCP](https://arikratt.ee/mcp) (`get_company`, `search_companies`) for company facts. Without that key the lookup returns `not_configured` and does not call the network. Ärikratt stays an external dependency.
+Ärikratt is a separate service. To check a company yourself, search by name or registry code in [English](https://arikratt.ee/en) or [Estonian](https://arikratt.ee/et). The search is free and needs no account.
+
+AI Launchpad uses the [Ärikratt MCP server](https://arikratt.ee/en/mcp) at `https://arikratt.ee/mcp`. When `ARIKRATT_API_KEY` is set, `src/arikratt.ts` calls `search_companies` and `get_company` for company facts. Without that key the lookup returns `not_configured` and does not call the network.
